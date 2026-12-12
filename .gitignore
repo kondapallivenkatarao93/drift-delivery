@@ -75,3 +75,11 @@ Thumbs.db
 
 # Keep the WebGL build published for GitHub Pages
 !/docs/
+
+# Local Photon Fusion credentials (never commit App IDs or secrets)
+ProjectSettings/PhotonFusionLocalSecret.json
+/[Aa]ssets/Resources/PhotonFusionLocalSecret.json
+/[Aa]ssets/Resources/PhotonFusionLocalSecret.json.meta
+/[Aa]ssets/Photon/**/PhotonAppSettings.asset
+/[Aa]ssets/Photon/**/PhotonAppSettings.asset.meta
+/.utmp/

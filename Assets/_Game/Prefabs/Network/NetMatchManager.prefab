@@ -1,0 +1,168 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2788863637356051493
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7549371885322979213}
+  - component: {fileID: 4289715005855178513}
+  - component: {fileID: 3003570303108004561}
+  - component: {fileID: 1499714879671421600}
+  - component: {fileID: 7225192586154530955}
+  - component: {fileID: 5744227701384884277}
+  - component: {fileID: 5682183869264361423}
+  - component: {fileID: 5833641223260095355}
+  m_Layer: 0
+  m_Name: NetMatchManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7549371885322979213
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2788863637356051493}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4289715005855178513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2788863637356051493}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1552182283, guid: e725a070cec140c4caffb81624c8c787, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fusion.Runtime.dll::Fusion.NetworkObject
+  SortKey: 890242813
+  ObjectInterest: 1
+  Flags: 262145
+  NestedObjects: []
+  NetworkedBehaviours:
+  - {fileID: 3003570303108004561}
+  - {fileID: 1499714879671421600}
+  - {fileID: 7225192586154530955}
+  - {fileID: 5744227701384884277}
+  - {fileID: 5682183869264361423}
+  - {fileID: 5833641223260095355}
+  ForceRemoteRenderTimeframe: 0
+--- !u!114 &3003570303108004561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2788863637356051493}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68465307023f0034194fee249485f637, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DriftDelivery.Network.NetworkScoreManager
+  _Outcome: 0
+--- !u!114 &1499714879671421600
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2788863637356051493}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1eac9f0c626fb04a9af1192a5cd0176, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DriftDelivery.Network.NetworkMatchTimer
+  _ConfiguredMatchDuration: 180
+  _MatchElapsedAtFinish: 0
+--- !u!114 &7225192586154530955
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2788863637356051493}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d11a5857e5d0ef946949fb9487bccc5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DriftDelivery.Network.NetworkStealManager
+  stealSettings: {fileID: 11400000, guid: c2a633c0aadc3f440ad3c5e121e31ac1, type: 2}
+  _TotalStealsInMatch: 0
+--- !u!114 &5744227701384884277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2788863637356051493}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ca3edfc959cba34085338abfbfdd95c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DriftDelivery.Network.NetworkPickupZone
+  pickupValidationRadius: 3.75
+  localVisualPrefab: {fileID: 3714458404211136672, guid: f380e160f3eec3c46b154eca34ce4e9b, type: 3}
+  _IsZoneActive:
+    _value: 0
+  _ActivePointIndex: -1
+  _ZoneWorldPosition: {x: 0, y: 0, z: 0}
+--- !u!114 &5682183869264361423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2788863637356051493}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d7c0dfa208b41746a40e1de99c3898d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DriftDelivery.Network.NetworkDeliveryZone
+  deliveryValidationRadius: 4.15
+  _IsDestinationArmed:
+    _value: 0
+  _ActiveDestinationIndex: -1
+  _ActiveContractId: 0
+  _DestinationWorldPosition: {x: 0, y: 0, z: 0}
+--- !u!114 &5833641223260095355
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2788863637356051493}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c00f71c9f0ee8e541a8891257413dbe0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DriftDelivery.Network.NetworkMatchManager
+  scoreManager: {fileID: 3003570303108004561}
+  matchTimer: {fileID: 1499714879671421600}
+  stealManager: {fileID: 7225192586154530955}
+  pickupZone: {fileID: 5744227701384884277}
+  deliveryZone: {fileID: 5682183869264361423}
+  networkParcelPrefab: {fileID: 4530644190394532048, guid: 1b68487b3dc718f44986129cb3725bed, type: 3}
+  _Phase: 0
+  _CurrentContractId: 0
+  _ActivePickupPointIndex: -1
+  _ActiveDestinationPointIndex: -1
+  _CurrentObjectiveWorldPos: {x: 0, y: 0, z: 0}
+  _CurrentObjectiveLocationName:
+    _length: 0
+    _data:
+      Data: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000

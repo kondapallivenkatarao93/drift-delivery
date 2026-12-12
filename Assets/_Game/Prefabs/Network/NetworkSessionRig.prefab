@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5535548326274722565
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3611052232697569404}
+  - component: {fileID: 5071141171037425420}
+  - component: {fileID: 3714054701240335647}
+  - component: {fileID: 7199049637585025502}
+  m_Layer: 0
+  m_Name: NetworkSessionRig
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3611052232697569404
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5535548326274722565}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5071141171037425420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5535548326274722565}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3358589fecb6a8449b2c8bd1aa63ceda, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DriftDelivery.Network.NetworkPlayerSpawner
+  networkMatchManagerPrefab: {fileID: 4289715005855178513, guid: 12c4eab4da6c4004790d957c6efe497d, type: 3}
+  networkPlayerPrefab: {fileID: 957988699289536897, guid: ab9d7d4eed03d4a4d92a55a13d4ba255, type: 3}
+  sedanCarPrefab: {fileID: 3843267875777110408, guid: de9f9596e64fbaf489d4795142413f42, type: 3}
+  hatchbackCarPrefab: {fileID: 4860505320847118279, guid: 079465b868460c5488025df240d1685d, type: 3}
+  slot0SpawnPos: {x: 2.4, y: 0.05, z: -36}
+  slot1SpawnPos: {x: -2.4, y: 0.05, z: -36}
+  spawnEulerAngles: {x: 0, y: 0, z: 0}
+--- !u!114 &3714054701240335647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5535548326274722565}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0feaf6ad9d51e784d869cb153a15ae65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DriftDelivery.Network.NetworkDisconnectHandler
+--- !u!114 &7199049637585025502
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5535548326274722565}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24b3cbe939a14d7488a4ffa826fa134f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DriftDelivery.Network.NetworkSessionManager
+  playerSpawner: {fileID: 5071141171037425420}
+  disconnectHandler: {fileID: 3714054701240335647}
+  mainMenuSceneName: MainMenu
+  citySceneName: City

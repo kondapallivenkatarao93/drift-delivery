@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d70301558f7c084394fa80ce5b7fac3, type: 3}
+  m_Name: DefaultCarStats
+  m_EditorClassIdentifier: Assembly-CSharp::DriftDelivery.CarStats
+  maxSpeed: 105
+  maxReverseSpeed: 32
+  accelerationTorque: 3300
+  brakeTorque: 2600
+  reverseTorque: 1800
+  reverseEngageThresholdSpeed: 1.8
+  coastBrakeTorque: 90
+  accelerationCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.45
+      value: 0.96
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.82
+      value: 0.72
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  maxSteeringAngle: 35
+  highSpeedSteeringFactor: 0.54
+  counterSteerAngleBonus: 8
+  steeringSensitivity: 11
+  frontWheelGrip: 2.15
+  rearWheelGrip: 2.15
+  rearWheelDriftGrip: 1.06
+  handbrakeStrength: 1900
+  gripRecoverySpeed: 3.8
+  driftMomentumAssist: 6200
+  yawStabilityDamping: 3.2
+  vehicleMass: 1200
+  centerOfMassOffset: {x: 0, y: 0.16, z: 0.02}
+  downforce: 45
+  antiRollStiffness: 9500
+  driftAngleThreshold: 14
+  maxControlledDriftAngle: 84
+  minimumDriftSpeed: 16
+  driftScoreMultiplier: 40
+  comboStepDuration: 1.4
+  maxComboMultiplier: 5
+  comboGraceDuration: 1.25

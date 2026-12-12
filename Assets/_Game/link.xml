@@ -1,0 +1,8 @@
+<linker>
+    <!-- Preserve Drift Delivery runtime & Photon Fusion 2 woven network types under IL2CPP stripping -->
+    <assembly fullname="Assembly-CSharp" preserve="all" />
+    <assembly fullname="Fusion.Runtime" preserve="all" />
+    <assembly fullname="Fusion.Realtime" preserve="all" />
+    <assembly fullname="Fusion.Common" preserve="all" />
+    <assembly fullname="Fusion.Sockets" preserve="all" />
+</linker>

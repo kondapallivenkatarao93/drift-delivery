@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37b34c85ec067594887533f589cf8709, type: 3}
+  m_Name: DefaultDeliverySettings
+  m_EditorClassIdentifier: Assembly-CSharp::DriftDelivery.DeliverySettings
+  baseDeliveryTimeSeconds: 16
+  secondsPerMeter: 0.24
+  minTimerSeconds: 24
+  maxTimerSeconds: 75
+  lowTimeWarningThreshold: 8
+  parcelPickupPoints: 100
+  baseDeliveryPoints: 500
+  maxSpeedBonusPoints: 450
+  routeDriftStyleBonusFactor: 0.5
+  maxRouteDriftStyleBonus: 600
+  peakComboStepBonusPoints: 75
+  cleanDrivingBonusPoints: 250
+  hardCollisionSpeedThresholdMs: 6.5
+  collisionPenaltyPerHit: 75
+  timeExpiredScorePenalty: 150
+  silverScoreThreshold: 850
+  goldScoreThreshold: 1150
+  perfectDeliveryThreshold: 1300
+  enableOptionalRoadPathCalculation: 1
+  nextObjectiveDelaySeconds: 0.35
