@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Drift Delivery — Arcade Parcel Racing &amp; 1v1 Multiplayer</title>
+    <meta name="description" content="High-speed low-poly arcade parcel delivery racing with high-angle drift combos and live 1v1 bump-to-steal online multiplayer.">
+    <meta property="og:title" content="Drift Delivery — Arcade Parcel Racing">
+    <meta property="og:description" content="Deliver parcels, chain drift combos, and battle rivals in live 1v1 bump-to-steal multiplayer!">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="Branding/DriftDelivery_PromoPoster.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Drift Delivery — Arcade Parcel Racing">
+    <meta name="twitter:image" content="Branding/DriftDelivery_GameCover.png">
+    <link rel="icon" type="image/png" href="Branding/DriftDelivery_AppIcon_192.png">
+    <link rel="apple-touch-icon" href="Branding/DriftDelivery_AppIcon_192.png">
+    <style>
+      html, body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: #061022;
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      #unity-container {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        background: #061022;
+      }
+      #unity-canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        background: #061022;
+        outline: none;
+      }
+      #landing-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at 50% 42%, #0e2c5c 0%, #061022 76%);
+        z-index: 10;
+        pointer-events: none;
+        transition: opacity 0.28s ease-out;
+      }
+      #cover-frame {
+        position: relative;
+        width: min(860px, 88vw);
+        aspect-ratio: 16 / 9;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 2px solid rgba(25, 236, 255, 0.72);
+        box-shadow: 0 18px 54px rgba(0, 0, 0, 0.65), 0 0 28px rgba(25, 236, 255, 0.22);
+        background: #07152b;
+      }
+      #cover-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      #unity-loading-bar {
+        width: min(640px, 84vw);
+        margin-top: 20px;
+        text-align: center;
+      }
+      #loading-track {
+        width: 100%;
+        height: 14px;
+        border-radius: 999px;
+        background: rgba(7, 21, 43, 0.92);
+        border: 2px solid rgba(25, 236, 255, 0.65);
+        overflow: hidden;
+        box-shadow: 0 0 16px rgba(25, 236, 255, 0.22);
+      }
+      #unity-progress-bar-full {
+        width: 0%;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #ff7a1a 0%, #ffe438 52%, #19ecff 100%);
+        transition: width 0.12s ease-out;
+      }
+      #loading-caption {
+        margin-top: 10px;
+        font-size: 14px;
+        font-weight: 800;
+        font-style: italic;
+        letter-spacing: 0.9px;
+        color: #f5faff;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+      }
+      #unity-fullscreen-button {
+        position: fixed;
+        left: 50%;
+        bottom: 10px;
+        transform: translateX(-50%);
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        border: 1.5px solid rgba(25, 236, 255, 0.45);
+        background: rgba(7, 21, 43, 0.68);
+        color: #19ecff;
+        font-size: 17px;
+        font-weight: 800;
+        cursor: pointer;
+        z-index: 15;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 0.15s ease, background 0.12s ease;
+        opacity: 0.65;
+      }
+      #unity-fullscreen-button:hover {
+        background: rgba(14, 48, 96, 0.94);
+        opacity: 1;
+      }
+      #unity-warning {
+        position: absolute;
+        left: 50%;
+        top: 16px;
+        transform: translateX(-50%);
+        z-index: 20;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="unity-container">
+      <canvas id="unity-canvas" width="1280" height="720" tabindex="-1"></canvas>
+      <div id="landing-overlay">
+        <div id="cover-frame">
+          <img src="Branding/DriftDelivery_GameCover.png" alt="Drift Delivery — Official Game Cover">
+        </div>
+        <div id="unity-loading-bar">
+          <div id="loading-track">
+            <div id="unity-progress-bar-full"></div>
+          </div>
+          <div id="loading-caption">LOADING DRIFT DELIVERY... 0%</div>
+        </div>
+      </div>
+      <button id="unity-fullscreen-button" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">&#x26F6;</button>
+      <div id="unity-warning"></div>
+    </div>
+    <script>
+      (function () {
+        var canvas = document.querySelector("#unity-canvas");
+        var landingOverlay = document.querySelector("#landing-overlay");
+        var progressBarFull = document.querySelector("#unity-progress-bar-full");
+        var loadingCaption = document.querySelector("#loading-caption");
+        var fullscreenBtn = document.querySelector("#unity-fullscreen-button");
+        var warningBanner = document.querySelector("#unity-warning");
+
+        canvas.addEventListener("pointerdown", function () { canvas.focus(); });
+
+        function unityShowBanner(msg, type) {
+          function updateBannerVisibility() {
+            warningBanner.style.display = warningBanner.children.length ? "block" : "none";
+          }
+          var div = document.createElement("div");
+          div.textContent = msg;
+          warningBanner.appendChild(div);
+          if (type === "error") {
+            div.style.cssText = "background:#ff453e;color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;";
+          } else {
+            div.style.cssText = "background:#ffd026;color:#091320;padding:8px 14px;border-radius:8px;font-weight:700;";
+            setTimeout(function () {
+              if (div.parentNode === warningBanner) warningBanner.removeChild(div);
+              updateBannerVisibility();
+            }, 5000);
+          }
+          updateBannerVisibility();
+        }
+
+        var buildUrl = "Build";
+        var loaderUrl = buildUrl + "/docs.loader.js";
+        var config = {
+          arguments: [],
+          dataUrl: buildUrl + "/docs.data.unityweb",
+          frameworkUrl: buildUrl + "/docs.framework.js.unityweb",
+          codeUrl: buildUrl + "/docs.wasm.unityweb",
+          streamingAssetsUrl: "StreamingAssets",
+          companyName: "DriftDeliveryTeam",
+          productName: "Drift Delivery",
+          productVersion: "1.0.0",
+          showBanner: unityShowBanner,
+          matchWebGLToCanvasSize: true,
+          autoSyncPersistentDataPath: true
+        };
+
+        var script = document.createElement("script");
+        script.src = loaderUrl;
+        script.onload = function () {
+          createUnityInstance(canvas, config, function (progress) {
+            var pct = Math.round(100 * progress);
+            progressBarFull.style.width = pct + "%";
+            loadingCaption.textContent = "LOADING DRIFT DELIVERY... " + pct + "%";
+          }).then(function (unityInstance) {
+            window.driftUnityInstance = unityInstance;
+            window.driftUnityLoaded = true;
+            if (landingOverlay) {
+              landingOverlay.style.opacity = "0";
+              setTimeout(function () { landingOverlay.style.display = "none"; }, 280);
+            }
+            if (fullscreenBtn) {
+              fullscreenBtn.style.display = "flex";
+              fullscreenBtn.onclick = function () { unityInstance.SetFullscreen(1); };
+            }
+            canvas.focus();
+          }).catch(function (message) {
+            unityShowBanner(String(message), "error");
+          });
+        };
+        script.onerror = function () {
+          unityShowBanner("Failed to load Unity WebGL loader script.", "error");
+        };
+        document.body.appendChild(script);
+      })();
+    </script>
+  </body>
+</html>
